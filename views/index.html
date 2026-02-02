@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Lead Qualifier - Submit Lead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>AI Lead Qualifier</h1>
+      <nav>
+        <a href="/" class="active">Submit Lead</a>
+        <a href="/dashboard">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="form-card">
+      <h2>New Lead Qualification</h2>
+      <p class="subtitle">Enter lead details to get an AI-powered qualification score</p>
+
+      <form id="leadForm">
+        <div class="form-section">
+          <h3>Company Information</h3>
+          <div class="form-group">
+            <label for="company">Company Name *</label>
+            <input type="text" id="company" name="company" required placeholder="Acme Corp">
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Contact Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Contact Name *</label>
+              <input type="text" id="name" name="name" required placeholder="John Smith">
+            </div>
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required placeholder="john@acme.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="role">Role/Title</label>
+            <input type="text" id="role" name="role" placeholder="VP of Engineering">
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Qualification Criteria</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="budget">Budget Range *</label>
+              <select id="budget" name="budget" required>
+                <option value="">Select budget</option>
+                <option value="$">$ (Under $10K)</option>
+                <option value="$$">$$ ($10K - $50K)</option>
+                <option value="$$$">$$$ ($50K - $100K)</option>
+                <option value="$$$$">$$$$ ($100K+)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="timeline">Timeline *</label>
+              <select id="timeline" name="timeline" required>
+                <option value="">Select timeline</option>
+                <option value="immediate">Immediate (This month)</option>
+                <option value="1-3 months">1-3 Months</option>
+                <option value="3-6 months">3-6 Months</option>
+                <option value="6+ months">6+ Months</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="problem">Problem Description *</label>
+            <textarea id="problem" name="problem" required maxlength="500"
+              placeholder="Describe the lead's problem or need in detail..."></textarea>
+            <small class="char-count"><span id="charCount">0</span>/500 characters</small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hasAuthority">Decision-Making Authority *</label>
+              <select id="hasAuthority" name="hasAuthority" required>
+                <option value="">Select</option>
+                <option value="true">Yes - Can make purchasing decisions</option>
+                <option value="false">No - Needs approval from others</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="source">How Did They Find You?</label>
+              <select id="source" name="source">
+                <option value="other">Other</option>
+                <option value="referral">Referral</option>
+                <option value="search">Search (Google, etc.)</option>
+                <option value="social">Social Media</option>
+                <option value="website">Website</option>
+                <option value="event">Event/Conference</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span class="btn-text">Qualify Lead</span>
+          <span class="btn-loading" style="display: none;">Analyzing...</span>
+        </button>
+      </form>
+
+      <div id="result" class="result-card" style="display: none;">
+        <h3>Qualification Result</h3>
+        <div class="score-display">
+          <div class="overall-score">
+            <span class="score-number" id="overallScore">--</span>
+            <span class="score-label">Overall Score</span>
+          </div>
+          <div class="score-status" id="scoreStatus">--</div>
+        </div>
+
+        <div class="score-breakdown">
+          <div class="score-item">
+            <span class="score-name">Budget Fit</span>
+            <div class="score-bar">
+              <div class="score-fill" id="budgetBar" style="width: 0%"></div>
+            </div>
+            <span class="score-value" id="budgetScore">--</span>/25
+          </div>
+          <div class="score-item">
+            <span class="score-name">Timeline Urgency</span>
+            <div class="score-bar">
+              <div class="score-fill" id="timelineBar" style="width: 0%"></div>
+            </div>
+            <span class="score-value" id="timelineScore">--</span>/25
+          </div>
+          <div class="score-item">
+            <span class="score-name">Problem Match</span>
+            <div class="score-bar">
+              <div class="score-fill" id="problemBar" style="width: 0%"></div>
+            </div>
+            <span class="score-value" id="problemScore">--</span>/25
+          </div>
+          <div class="score-item">
+            <span class="score-name">Authority Score</span>
+            <div class="score-bar">
+              <div class="score-fill" id="authorityBar" style="width: 0%"></div>
+            </div>
+            <span class="score-value" id="authorityScore">--</span>/25
+          </div>
+        </div>
+
+        <div class="ai-reasoning">
+          <h4>AI Analysis</h4>
+          <p id="reasoning">--</p>
+        </div>
+
+        <div class="result-actions">
+          <button onclick="resetForm()" class="btn-secondary">Qualify Another Lead</button>
+          <a href="/dashboard" class="btn-primary">View Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
